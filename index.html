@@ -20,6 +20,8 @@
 
 <h2>🎁 Лотерея HomeDrop</h2>
 
+<input id="name" placeholder="Введите имя">
+
 <div id="numbers"></div>
 
 <script>
@@ -29,18 +31,27 @@ let taken = {};
 function render() {
     let html = "";
     for (let i = 1; i <= total; i++) {
+        let text = taken[i] ? taken[i] : i;
         let cls = taken[i] ? "number taken" : "number";
-        html += `<div class="${cls}" onclick="pick(${i})">${i}</div>`;
+        html += `<div class="${cls}" onclick="pick(${i})">${text}</div>`;
     }
     document.getElementById("numbers").innerHTML = html;
 }
 
 function pick(n) {
+    let name = document.getElementById("name").value;
+
+    if (!name) {
+        alert("Введите имя!");
+        return;
+    }
+
     if (taken[n]) {
         alert("❌ Уже занято");
         return;
     }
-    taken[n] = true;
+
+    taken[n] = name;
     render();
 }
 
